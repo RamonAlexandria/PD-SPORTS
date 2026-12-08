@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confira seu carrinho de compras na PD SPORTS.">
+  <title>Meu Carrinho | PD SPORTS</title>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Inter:wght@400;600;700&family=Keania+One&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/carrinho.css">
+  <script src="../scripts/produtos-api.js" defer></script>
+  <script src="../scripts/imagens-produtos.js" defer></script>
+  <script src="../scripts/carrinho-local.js" defer></script>
+  <script src="../scripts/exibir-carrinho.js" defer></script>
+</head>
+<body data-pagina="carrinho">
+
+  <!-- CABEÇALHO -->
+  <header class="topo">
+    <section class="topo-superior">
+      <a href="../index.html" class="logo" aria-label="PD SPORTS — página inicial">PD SPORTS</a>
+
+      <form class="barra-busca" role="search" aria-label="Buscar na loja" action="catalogo.html" method="get">
+        <button type="submit" class="botao-icone" aria-label="Pesquisar">
+          <img src="../assets/icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
+        </button>
+        <input type="search" name="busca" placeholder="O que você está procurando?" aria-label="Buscar produtos">
+      </form>
+
+      <nav class="icones-acao" aria-label="Menu do usuário">
+        <a href="area-adm.html" class="botao-icone" aria-label="Minha conta">
+          <img src="../assets/icones/perfil.svg" alt="" aria-hidden="true">
+        </a>
+        <a href="carrinho.html" class="botao-icone" aria-label="Carrinho" aria-current="page">
+          <img src="../assets/icones/carrinho.svg" alt="" aria-hidden="true">
+        </a>
+      </nav>
+    </section>
+
+  </header>
+
+  <!-- CARRINHO -->
+  <main id="conteudo" class="conteudo-carrinho">
+    <nav class="trilha-navegacao" aria-label="Você está aqui">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li aria-current="page">Carrinho</li>
+      </ol>
+    </nav>
+
+    <header class="titulo-pagina">
+      <h1>Meu Carrinho</h1>
+      <div class="titulo-pagina-detalhes">
+        <p id="itens-selecionados">0 itens selecionados</p>
+        <a href="catalogo.html">Continuar comprando</a>
+      </div>
+    </header>
+
+    <p id="estado-api-carrinho" role="status"></p>
+    <p id="mensagem-carrinho" role="status" aria-live="polite"></p>
+
+    <!-- PRODUTOS E RESUMO DO PEDIDO -->
+    <div class="layout-carrinho">
+      <section class="itens-carrinho" aria-labelledby="titulo-itens-carrinho">
+        <h2 id="titulo-itens-carrinho" class="oculto-visualmente">Produtos no carrinho</h2>
+        <p id="carrinho-vazio">Seu carrinho está vazio. <a href="catalogo.html">Ver produtos</a></p>
+        <div id="lista-carrinho" class="lista-itens-carrinho"></div>
+        <section id="secao-salvos" hidden aria-labelledby="titulo-salvos">
+          <h2 id="titulo-salvos">Salvos para depois</h2>
+          <div id="lista-salvos" class="lista-itens-carrinho"></div>
+        </section>
+        <template id="modelo-item-carrinho">
+          <article class="item-carrinho">
+            <header class="item-carrinho-cabecalho">
+              <input class="selecao-produto" type="checkbox" data-acao="selecionar">
+              <h3><a href="detalhes.html"></a></h3>
+            </header>
+            <div class="item-carrinho-detalhes">
+              <picture class="foto-produto foto-produto-camisa"><img alt="" loading="lazy"></picture>
+              <div class="item-carrinho-descricao">
+                <p class="marca preco-unitario"></p>
+                <p class="estoque-item"></p>
+              </div>
+            </div>
+            <div class="item-carrinho-compra">
+              <p class="preco"></p>
+              <fieldset class="controle-quantidade">
+                <legend class="oculto-visualmente">Quantidade</legend>
+                <button type="button" data-acao="menos" aria-label="Diminuir quantidade">−</button>
+                <input type="number" data-acao="quantidade" min="1" step="1" value="1" aria-label="Quantidade">
+                <button type="button" data-acao="mais" aria-label="Aumentar quantidade">+</button>
+              </fieldset>
+            </div>
+            <ul class="item-carrinho-acoes">
+              <li><button type="button" data-acao="remover">Excluir</button></li>
+              <li><button type="button" data-acao="guardar">Salvar para depois</button></li>
+            </ul>
+          </article>
+        </template>
+      </section>
+
+      <aside class="resumo-pedido" aria-labelledby="titulo-resumo">
+        <h2 id="titulo-resumo">Resumo do Pedido</h2>
+        <p class="resumo-pedido-quantidade" id="quantidade-resumo">0 produtos</p>
+
+        <dl class="resumo-pedido-precos">
+          <div><dt>Subtotal</dt><dd id="subtotal-carrinho">R$ 0,00</dd></div>
+          <div><dt>Desconto</dt><dd>—</dd></div>
+          <div><dt>Frete</dt><dd>A calcular</dd></div>
+        </dl>
+
+        <dl class="resumo-pedido-total">
+          <dt>Total</dt>
+          <dd id="total-carrinho" aria-live="polite">R$ 0,00</dd>
+        </dl>
+
+        <p class="resumo-pedido-parcelas">Total de produtos, sem frete</p>
+        <button class="botao botao-primario resumo-pedido-finalizar" id="finalizar-carrinho" type="button" disabled>Finalizar Compra</button>
+        <p class="resumo-pedido-seguranca">Checkout demonstrativo</p>
+      </aside>
+    </div>
+
+    <!-- PRODUTOS RECOMENDADOS -->
+    <section class="recomendacoes" id="recomendados" hidden aria-labelledby="titulo-recomendacoes">
+      <h2 id="titulo-recomendacoes">Você também pode gostar</h2>
+      <ul class="grade-produtos" id="lista-recomendacoes"></ul>
+      <template id="modelo-recomendacao">
+        <li>
+          <article class="cartao-produto">
+            <picture class="foto-produto foto-produto-shorts">
+              <img src="../assets/Imagens/Futebol/shorts-de-futebol-masculino.jpg" alt="Shorts de treino" width="1254" height="1254" loading="lazy">
+            </picture>
+            <h3>Shorts de Treino</h3>
+            <p class="marca">Ritmo</p>
+            <p class="preco">R$ 79,90</p>
+            <a class="botao botao-primario" href="detalhes.html">Ver produto</a>
+          </article>
+        </li>
+      </template>
+    </section>
+    <dialog id="modal-compra" class="modal-compra" aria-labelledby="titulo-modal-compra">
+      <div class="modal-compra-conteudo">
+        <span class="modal-compra-icone" aria-hidden="true">✓</span>
+        <h2 id="titulo-modal-compra">Sua compra foi finalizada!</h2>
+        <p>Obrigado por comprar na PD SPORTS.</p>
+        <p class="modal-compra-nota">Compra demonstrativa, sem cobrança.</p>
+        <form method="dialog"><button class="botao botao-primario" type="submit" autofocus>Fechar</button></form>
+        <a href="catalogo.html">Continuar comprando</a>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <section class="rodape-colunas" aria-label="Links do rodapé">
+        <nav aria-label="Minha Conta">
+          <h2>Minha Conta</h2>
+          <ul>
+            <li><a href="#">Meus pedidos</a></li>
+            <li><a href="area-adm.html">Meus dados</a></li>
+            <li><a href="#">Favoritos</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Redes Sociais">
+          <h2>Redes Sociais</h2>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <hr class="rodape-divisor">
+
+      <section class="rodape-base" aria-label="Informações da loja">
+        <p class="rodape-marca">LOJA ESPORTE</p>
+        <small>© 2026 Loja Esporte. Todos os direitos reservados.</small>
+        <nav class="links-legais" aria-label="Links legais">
+          <a href="#">Privacidade</a>
+          <span aria-hidden="true">·</span>
+          <a href="#">Termos de uso</a>
+        </nav>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>

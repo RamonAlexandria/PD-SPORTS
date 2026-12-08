@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PD Sports</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Keania+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/PaginaInicial.css">
+
+  <script src="scripts/produtos-api.js" defer></script>
+  <script src="scripts/imagens-produtos.js" defer></script>
+  <script src="scripts/carrinho-local.js" defer></script>
+  <script src="scripts/exibir-produtos.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/mensagens-produtos.css">
+</head>
+
+<body data-pagina="home">
+  <header class="topo">
+    <section class="topo-superior">
+      <a href="index.html" class="logo" aria-label="PD SPORTS — página inicial">PD SPORTS</a>
+
+      <form class="barra-busca" role="search" aria-label="Buscar na loja" action="Paginas/catalogo.html" method="get">
+        <button type="submit" class="botao-icone" aria-label="Pesquisar">
+          <img src="assets/icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
+        </button>
+        <input type="search" name="busca" placeholder="O que você está procurando?" aria-label="Buscar produtos">
+      </form>
+
+      <nav class="icones-acao" aria-label="Menu do usuário">
+        <a href="Paginas/area-adm.html" class="botao-icone" aria-label="Minha conta">
+          <img src="assets/icones/perfil.svg" alt="" aria-hidden="true">
+        </a>
+        <a href="Paginas/carrinho.html" class="botao-icone" aria-label="Carrinho">
+          <img src="assets/icones/carrinho.svg" alt="" aria-hidden="true">
+        </a>
+      </nav>
+    </section>
+
+    <nav class="categorias-pilulas" aria-label="Categorias rápidas">
+      <ul>
+        <li><a href="Paginas/catalogo.html?categoria=tenis">Tênis</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=futebol">Futebol</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=basquete">Basquete</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=corrida">Corrida</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=pilates">Pilates</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=volei">Vôlei</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=padel">Padel</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=beach-tenis">Beach Tênis</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=natacao">Natação</a></li>
+      </ul>
+      <ul>
+        <li><a href="Paginas/catalogo.html?categoria=ping-pong">Ping Pong</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=tiro-ao-alvo">Tiro ao Alvo</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=artes-marciais">Artes Marciais</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=ciclismo">Ciclismo</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=surf">Surf</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=golf">Golf</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo-home">
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="banner-principal" aria-labelledby="titulo-banner">
+      <h1 id="titulo-banner">Seu próximo desafio<br>começa aqui.</h1>
+      <p>Tudo para se movimentar, do treino ao dia a dia.</p>
+      <a class="btn-ver-produtos" href="Paginas/catalogo.html">Ver produtos</a>
+    </section>
+
+    <!-- CATEGORIAS POR ESPORTE -->
+    <section class="secao-home secao-esportes" aria-labelledby="titulo-esportes">
+      <h2 id="titulo-esportes" class="titulo-secao">Encontre seu esporte</h2>
+      <div class="grade-esportes">
+        <article class="card-esporte">
+          <a href="Paginas/catalogo.html?categoria=corrida">
+            <img src="assets/Imagens/Banner/banner.jpg" alt="">
+            <h3>Corrida</h3>
+          </a>
+        </article>
+
+        <article class="card-esporte">
+          <a href="Paginas/catalogo.html?categoria=futebol">
+            <img src="assets/Imagens/Home/esporte-futebol.jpg" alt="">
+            <h3>Futebol</h3>
+          </a>
+        </article>
+
+        <article class="card-esporte">
+          <a href="Paginas/catalogo.html?categoria=basquete">
+            <img src="assets/Imagens/Home/esporte-basquete.jpg" alt="">
+            <h3>Basquete</h3>
+          </a>
+        </article>
+
+        <article class="card-esporte">
+          <a href="Paginas/catalogo.html?categoria=volei">
+            <img src="assets/Imagens/Home/esporte-volei.jpg" alt="">
+            <h3>Vôlei</h3>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PRODUTOS EM DESTAQUE -->
+    <section class="secao-home secao-produtos" id="destaques" aria-labelledby="titulo-produtos">
+      <h2 id="titulo-produtos" class="titulo-secao">Produtos em destaque</h2>
+      <p id="mensagem-produtos" role="status"></p>
+      <button id="repetir-produtos" class="produtos-repetir" type="button" hidden>Tentar novamente</button>
+      <p id="feedback-carrinho" role="status" aria-live="polite"></p>
+      <div class="grade-produtos" id="lista-produtos"></div>
+      <template id="modelo-produto">
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="assets/Imagens/Futebol/chuteira-de-campo-unissex.jpg" alt="Chuteira de campo" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar chuteira de campo ao carrinho">
+              <img src="assets/icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Chuteira de campo</a></h3>
+          <strong class="preco">R$ 199,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
+        </article>
+      </template>
+    </section>
+
+    <!-- INSPIRAÇÃO ESPORTIVA -->
+    <section class="secao-home secao-inspiracao" aria-labelledby="titulo-inspiracao">
+      <h2 id="titulo-inspiracao" class="titulo-secao">Inspire-se e monte seu outfit</h2>
+      <div class="grade-outfits">
+        <article class="card-outfit">
+          <a href="Paginas/catalogo.html?categoria=corrida">
+            <figure class="imagem-outfit">
+              <img src="assets/Imagens/Home/outfit-corrida.jpg" alt="Corredores em uma pista de atletismo" loading="lazy">
+            </figure>
+            <h3>Para correr</h3>
+            <p>Leveza a cada passo</p>
+          </a>
+        </article>
+
+        <article class="card-outfit">
+           <a href="Paginas/catalogo.html?categoria=pilates">
+            <figure class="imagem-outfit">
+              <img src="assets/Imagens/Home/Para-treinar.jpg" alt="Pessoas treinando em um ambiente fitness" loading="lazy">
+            </figure>
+            <h3>Para treinar</h3>
+            <p>Estilo e conforto para seus treinos</p>
+          </a>
+        </article>
+
+        <article class="card-outfit">
+           <a href="Paginas/catalogo.html?categoria=futebol">
+            <figure class="imagem-outfit">
+              <img src="assets/Imagens/Home/Para-Jogar.jpg" alt="Jogadores de futebol em campo" loading="lazy">
+            </figure>
+            <h3>Para jogar</h3>
+            <p>Desempenho e conforto para o jogo</p>
+          </a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+  
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <section class="rodape-colunas" aria-label="Links do rodapé">
+        <nav aria-label="Minha Conta">
+          <h2>Minha Conta</h2>
+          <ul>
+            <li><a href="#">Meus pedidos</a></li>
+            <li><a href="Paginas/area-adm.html">Meus dados</a></li>
+            <li><a href="#">Favoritos</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Redes Sociais">
+          <h2>Redes Sociais</h2>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <hr class="rodape-divisor">
+
+      <section class="rodape-base" aria-label="Informações da loja">
+        <p class="rodape-marca">LOJA ESPORTE</p>
+        <small>© 2026 Loja Esporte. Todos os direitos reservados.</small>
+        <nav class="links-legais" aria-label="Links legais">
+          <a href="#">Privacidade</a>
+          <span aria-hidden="true">·</span>
+          <a href="#">Termos de uso</a>
+        </nav>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>
